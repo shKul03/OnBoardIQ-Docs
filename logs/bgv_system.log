@@ -1,0 +1,46 @@
+2026-05-05 17:52:56,492 | INFO    | pipeline.input_loader | loaded 1 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpqprlo8ub.xlsx
+2026-05-05 17:53:14,469 | INFO    | pipeline.input_loader | loaded 1 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpkjqvuzhh.xlsx
+2026-05-05 17:53:18,681 | INFO    | pipeline.input_loader | loaded 1 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpa8xy5c7h.xlsx
+2026-05-05 17:53:21,532 | INFO    | pipeline.input_loader | loaded 1 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpmuatcfm5.xlsx
+2026-05-05 17:53:28,500 | INFO    | pipeline.input_loader | loaded 1 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpacvi0gm6.xlsx
+2026-05-05 17:53:33,019 | INFO    | pipeline.input_loader | loaded 1 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpi9ahm3en.xlsx
+2026-05-05 17:53:41,080 | INFO    | pipeline.input_loader | loaded 1 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmp_yqy7xk4.xlsx
+2026-05-05 17:56:37,908 | INFO    | pipeline.input_loader | loaded 1 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmph_mqsxnk.xlsx
+2026-05-05 17:56:52,202 | INFO    | pipeline.input_loader | loaded 1 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpca9tqqxr.xlsx
+2026-05-05 17:56:52,255 | INFO    | pipeline.orchestrator | === run 350136b9e234 started ===
+2026-05-05 17:56:52,255 | INFO    | pipeline.orchestrator | [1/7] Loading candidate roster…
+2026-05-05 17:56:52,286 | INFO    | pipeline.input_loader | loaded 1 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpca9tqqxr.xlsx
+2026-05-05 17:56:52,286 | INFO    | pipeline.orchestrator | [2/7] Scanning source folder…
+2026-05-05 17:56:52,290 | INFO    | pipeline.orchestrator | found 2 supported file(s)
+2026-05-05 17:56:52,294 | INFO    | pipeline.orchestrator | [3/7] Extracting text from 2 file(s)…
+2026-05-05 17:56:54,590 | ERROR   | pipeline.text_extractor | image OCR failed: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-05-05 17:56:54,994 | INFO    | pipeline.orchestrator | [4/7] Segmenting documents…
+2026-05-05 17:56:54,996 | INFO    | pipeline.orchestrator | [5/7] Classifying 2 segment(s)…
+2026-05-05 17:56:58,406 | ERROR   | pipeline.ai_classifier | Ollama request failed: 500 Server Error: Internal Server Error for url: http://localhost:11434/api/generate
+2026-05-05 17:57:01,654 | ERROR   | pipeline.ai_classifier | Ollama request failed: 500 Server Error: Internal Server Error for url: http://localhost:11434/api/generate
+2026-05-05 17:57:01,656 | INFO    | pipeline.deduplicator | deduplication: 0 duplicate(s) found across 2 documents
+2026-05-05 17:57:01,657 | INFO    | pipeline.orchestrator | [6/7] Organising files…
+2026-05-05 17:57:02,128 | INFO    | pipeline.orchestrator | [7/7] Generating Excel report…
+2026-05-05 17:57:02,205 | INFO    | pipeline.excel_generator | Excel report written → C:\Users\ShlokaKulkarni\Downloads\BGV_Output\BGV_Report_350136b9e234.xlsx
+2026-05-05 17:57:02,205 | INFO    | pipeline.orchestrator | === run 350136b9e234 finished in 9.9s | {'total_documents': 2, 'unique_documents': 2, 'duplicates': 0, 'needs_review': 0, 'unmatched': 0, 'errors': 0, 'by_document_type': {'Unknown': 1, 'Aadhaar': 1}} ===
+2026-05-05 17:57:12,990 | INFO    | pipeline.input_loader | loaded 1 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpifbu3q_t.xlsx
+2026-05-05 17:57:41,888 | INFO    | pipeline.input_loader | loaded 1 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpiekebfc7.xlsx
+2026-05-05 18:05:33,074 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmprinb4jkb.xlsx
+2026-05-05 18:05:58,254 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpkyv3cfot.xlsx
+2026-05-05 18:06:05,537 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmp74lqpd4i.xlsx
+2026-05-05 18:06:05,589 | INFO    | pipeline.orchestrator | === run 8930cd7391ab started ===
+2026-05-05 18:06:05,592 | INFO    | pipeline.orchestrator | [1/7] Loading candidate roster…
+2026-05-05 18:06:05,619 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmp74lqpd4i.xlsx
+2026-05-05 18:06:05,619 | INFO    | pipeline.orchestrator | [2/7] Scanning source folder…
+2026-05-05 18:06:05,625 | INFO    | pipeline.orchestrator | found 2 supported file(s)
+2026-05-05 18:06:05,625 | INFO    | pipeline.orchestrator | [3/7] Extracting text from 2 file(s)…
+2026-05-05 18:06:06,082 | ERROR   | pipeline.text_extractor | image OCR failed: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-05-05 18:06:06,109 | INFO    | pipeline.orchestrator | [4/7] Segmenting documents…
+2026-05-05 18:06:06,115 | INFO    | pipeline.orchestrator | [5/7] Classifying 2 segment(s)…
+2026-05-05 18:06:09,373 | ERROR   | pipeline.ai_classifier | Ollama request failed: 500 Server Error: Internal Server Error for url: http://localhost:11434/api/generate
+2026-05-05 18:06:12,466 | ERROR   | pipeline.ai_classifier | Ollama request failed: 500 Server Error: Internal Server Error for url: http://localhost:11434/api/generate
+2026-05-05 18:06:12,468 | INFO    | pipeline.deduplicator | deduplication: 0 duplicate(s) found across 2 documents
+2026-05-05 18:06:12,468 | INFO    | pipeline.orchestrator | [6/7] Organising files…
+2026-05-05 18:06:12,547 | INFO    | pipeline.orchestrator | [7/7] Generating Excel report…
+2026-05-05 18:06:12,625 | INFO    | pipeline.excel_generator | Excel report written → C:\Users\ShlokaKulkarni\Downloads\od\BGV_Output\BGV_Report_8930cd7391ab.xlsx
+2026-05-05 18:06:12,625 | INFO    | pipeline.orchestrator | === run 8930cd7391ab finished in 7.0s | {'total_documents': 2, 'unique_documents': 2, 'duplicates': 0, 'needs_review': 0, 'unmatched': 0, 'errors': 0, 'by_document_type': {'Unknown': 1, 'Aadhaar': 1}} ===
