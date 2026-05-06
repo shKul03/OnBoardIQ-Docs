@@ -44,3 +44,31 @@
 2026-05-05 18:06:12,547 | INFO    | pipeline.orchestrator | [7/7] Generating Excel report…
 2026-05-05 18:06:12,625 | INFO    | pipeline.excel_generator | Excel report written → C:\Users\ShlokaKulkarni\Downloads\od\BGV_Output\BGV_Report_8930cd7391ab.xlsx
 2026-05-05 18:06:12,625 | INFO    | pipeline.orchestrator | === run 8930cd7391ab finished in 7.0s | {'total_documents': 2, 'unique_documents': 2, 'duplicates': 0, 'needs_review': 0, 'unmatched': 0, 'errors': 0, 'by_document_type': {'Unknown': 1, 'Aadhaar': 1}} ===
+2026-05-06 12:50:21,580 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpkfiqzarm.xlsx
+2026-05-06 12:50:30,714 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpfhlsfx6q.xlsx
+2026-05-06 12:50:43,008 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpekci39m5.xlsx
+2026-05-06 12:50:45,658 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpcjsgcapt.xlsx
+2026-05-06 12:51:09,068 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmp3m9efjbp.xlsx
+2026-05-06 12:51:30,600 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmph4lxwhib.xlsx
+2026-05-06 12:51:42,452 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpg__vwz0a.xlsx
+2026-05-06 12:51:49,926 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpw5rr9ozj.xlsx
+2026-05-06 12:51:49,963 | INFO    | pipeline.orchestrator | === run 60652801c845 started ===
+2026-05-06 12:51:49,963 | INFO    | pipeline.orchestrator | [1/7] Loading candidate roster…
+2026-05-06 12:51:49,985 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpw5rr9ozj.xlsx
+2026-05-06 12:51:49,986 | INFO    | pipeline.orchestrator | [2/7] Scanning source folder…
+2026-05-06 12:51:49,990 | INFO    | pipeline.orchestrator | found 2 supported file(s)
+2026-05-06 12:51:49,991 | INFO    | pipeline.orchestrator | [3/7] Extracting text from 2 file(s)…
+2026-05-06 12:51:51,348 | ERROR   | pipeline.text_extractor | image OCR failed: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-05-06 12:51:51,708 | INFO    | pipeline.orchestrator | [4/7] Segmenting documents…
+2026-05-06 12:51:51,716 | INFO    | pipeline.orchestrator | [5/7] Classifying and matching 2 segment(s)…
+2026-05-06 12:51:56,192 | ERROR   | pipeline.ai_classifier | Ollama request failed: 500 Server Error: Internal Server Error for url: http://localhost:11434/api/generate
+2026-05-06 12:51:59,909 | ERROR   | pipeline.ai_classifier | Ollama request failed: 500 Server Error: Internal Server Error for url: http://localhost:11434/api/generate
+2026-05-06 12:51:59,923 | INFO    | pipeline.orchestrator | [6/7] Organising files…
+2026-05-06 12:52:00,310 | INFO    | pipeline.orchestrator | [7/7] Generating Excel report…
+2026-05-06 12:52:00,425 | INFO    | pipeline.excel_generator | Excel report written → C:\Users\ShlokaKulkarni\Downloads\BGV_Output\BGV_Report_60652801c845.xlsx
+2026-05-06 12:52:00,425 | INFO    | pipeline.orchestrator | === run 60652801c845 finished in 10.5s | {'total_documents': 2, 'matched': 1, 'needs_review': 1, 'wrong_person': 0, 'unknown_document': 0, 'duplicates': 0, 'errors': 0, 'unique_documents': 2, 'unmatched': 0, 'by_document_type': {'Unknown': 1, 'Aadhaar': 1}, 'by_match_status': {'matched': 1, 'needs_review': 1}} ===
+2026-05-06 12:52:24,209 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpcim18vj_.xlsx
+2026-05-06 12:52:26,438 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpm736fs7k.xlsx
+2026-05-06 12:52:34,332 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmp2nbfw5y0.xlsx
+2026-05-06 12:52:36,611 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmpq0iecjc6.xlsx
+2026-05-06 12:52:41,520 | INFO    | pipeline.input_loader | loaded 2 candidates from C:\Users\SHLOKA~1\AppData\Local\Temp\tmp428pimg3.xlsx

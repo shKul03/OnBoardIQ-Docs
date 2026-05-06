@@ -1,9 +1,10 @@
 """Stage 7 — final Excel report.
 
-Three sheets:
-  Documents   — one row per document with classification details
-  Summary     — per-candidate completeness grid
+Four sheets:
+  Documents    — one row per document with classification details
+  Summary      — per-candidate completeness grid
   Needs Review — low-confidence items for human attention
+  Decision Log — full DocumentDecision record for every document
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ import config
 from utils.logger import get_logger
 
 if TYPE_CHECKING:
-    from pipeline.orchestrator import CandidateRecord, DocumentRecord
+    from pipeline.orchestrator import CandidateRecord, DocumentDecision, DocumentRecord
 
 logger = get_logger(__name__)
 
@@ -47,6 +48,8 @@ def write_report(
         Per-candidate completeness grid against ``config.DOCUMENT_TYPES``.
     Needs Review
         Subset with ``needs_review=True``.
+    Decision Log
+        Full ``DocumentDecision`` record for every document.
 
     Phase 1
         openpyxl-backed write.
@@ -73,10 +76,12 @@ def write_report(
     ws_docs.title = "Documents"
     ws_summary = wb.create_sheet("Summary")
     ws_review = wb.create_sheet("Needs Review")
+    ws_decision = wb.create_sheet("Decision Log")
 
     _write_documents_sheet(ws_docs, documents)
     _write_summary_sheet(ws_summary, documents, candidates)
     _write_review_sheet(ws_review, documents)
+    _write_decision_log_sheet(ws_decision, documents)
 
     wb.save(out_path)
     logger.info("Excel report written → %s", out_path)
@@ -234,6 +239,72 @@ def _write_review_sheet(ws: Any, documents: list["DocumentRecord"]) -> None:
         row = ws.max_row
         for col in range(1, len(headers) + 1):
             ws.cell(row=row, column=col).fill = PatternFill("solid", fgColor=_AMBER_BG)
+
+    _autofit(ws)
+    ws.freeze_panes = "A2"
+
+
+def _write_decision_log_sheet(ws: Any, documents: list["DocumentRecord"]) -> None:
+    from openpyxl.styles import Font, PatternFill
+
+    headers = [
+        "Source File", "Section ID", "Document Type", "Doc Confidence",
+        "Extracted Names", "Best Candidate", "Best Score",
+        "Second Best Candidate", "Second Best Score",
+        "Match Status", "Action", "Remarks",
+    ]
+    _write_header_row(ws, headers)
+
+    _STATUS_COLORS: dict[str, str] = {
+        "matched":          "bbf7d0",   # green
+        "needs_review":     _AMBER_BG,  # amber
+        "wrong_person":     "fecaca",   # red
+        "unknown_document": "fecaca",   # red
+        "duplicate":        "f1f5f9",   # slate
+        "error":            "fecaca",   # red
+    }
+
+    for doc in documents:
+        dec = getattr(doc, "decision", None)
+        if dec is None:
+            # Fallback row for docs that never got a decision object
+            ws.append([
+                Path(doc.source_path).name,
+                getattr(doc, "segment_id", ""),
+                doc.document_type or "",
+                round(doc.confidence, 3),
+                "", "", 0.0, "", 0.0,
+                doc.match_status or "",
+                "", doc.error or "",
+            ])
+        else:
+            ws.append([
+                Path(dec.source_file).name,
+                dec.section_id,
+                dec.document_type,
+                round(dec.document_confidence, 3),
+                "; ".join(dec.extracted_names),
+                f"{dec.best_candidate_id} – {dec.best_candidate_name}".strip(" –"),
+                round(dec.best_score, 3),
+                dec.second_best_candidate_id,
+                round(dec.second_best_score, 3),
+                dec.match_status,
+                dec.action,
+                dec.remarks,
+            ])
+
+        row = ws.max_row
+        status = dec.match_status if dec else (doc.match_status or "")
+        row_color = _STATUS_COLORS.get(status, "FFFFFF")
+        for col in range(1, len(headers) + 1):
+            ws.cell(row=row, column=col).fill = PatternFill("solid", fgColor=row_color)
+
+        # Bold + coloured Match Status cell (column 10)
+        status_cell = ws.cell(row=row, column=10)
+        if status == "matched":
+            status_cell.font = Font(color=_GREEN_FG, bold=True)
+        elif status in ("wrong_person", "unknown_document", "error"):
+            status_cell.font = Font(color=_RED_FG, bold=True)
 
     _autofit(ws)
     ws.freeze_panes = "A2"
